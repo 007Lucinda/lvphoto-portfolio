@@ -23,6 +23,21 @@
     .gallery img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
     .details section + section { margin-top: 2rem; }
     @media (max-width: 620px) { .gallery { grid-template-columns: 1fr; } .gallery img { aspect-ratio: auto; height: auto; } }
+    .intro { padding-bottom: 1.5rem; }
+    .booking { margin-bottom: clamp(2rem, 6vw, 4rem); scroll-margin-top: 1rem; }
+    .booking-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem 3rem; }
+    .booking-grid aside { padding-top: .5rem; }
+    .contact-form { display: grid; gap: .5rem; }
+    .contact-form label span, .form-note { color: #bcb3a8; font-size: .85rem; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: .65rem .8rem; border: 1px solid #6a6157; border-radius: .25rem; background: #191817; color: inherit; font: inherit; }
+    .contact-form textarea { resize: vertical; }
+    .contact-form button { justify-self: start; background: transparent; color: #e3c9ab; font: inherit; cursor: pointer; margin-top: .3rem; }
+    .contact-form button:hover, .contact-form button:focus-visible { background: #e3c9ab; color: #101010; }
+    .contact-form button:disabled { opacity: .7; cursor: wait; }
+    .contact-honeypot { position: absolute; left: -10000px; }
+    .form-note, .form-status { margin-block: .2rem; }
+    .form-status:empty { margin: 0; }
+    @media (max-width: 620px) { .booking-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -31,8 +46,17 @@
     <div class="intro">
       <h1>Fantasy a cosplay focení</h1>
       <p>Pojďme spolu vytvořit filmově laděné portréty tvojí postavy. Ať už máš hotový cosplay nebo vlastní fantasy postavu, společně vymyslíme scénu, která sedne jejímu příběhu.</p>
-      <a class="cta" href="/#kontakt">Poptat termín ↗</a>
     </div>
+    <section class="booking" id="kontakt" aria-labelledby="booking-title">
+      <h2 id="booking-title">Domluvit focení</h2>
+      <div class="booking-grid">
+        <form class="contact-form" id="contactForm"><label for="contactName">Jméno nebo přezdívka <span>(nepovinné)</span></label><input id="contactName" name="name" autocomplete="name" placeholder="Jak ti mám říkat?"/><label for="contactEmail">E-mail</label><input id="contactEmail" name="email" type="email" autocomplete="email" required placeholder="Kam ti můžu odpovědět?"/><label for="contactMessage">Tvoje zpráva</label><textarea id="contactMessage" name="message" rows="5" required placeholder="Pověz mi o svém nápadu…"></textarea><button class="cta" type="submit">Odeslat zprávu <span aria-hidden="true">↗</span></button><div class="contact-honeypot" aria-hidden="true"><label for="contactWebsite">Nechte prázdné</label><input id="contactWebsite" name="_honey" type="text" tabindex="-1" autocomplete="off"/></div><p class="form-note">Zprávu doručí služba FormSubmit a v jejím archivu může být uložena až 30 dní.</p><p class="form-status" id="contactStatus" role="status" aria-live="polite"></p></form>
+        <aside>
+          <p>Chceš mi raději napsat zprávu na Instagramu?</p>
+          <a class="cta" href="https://www.instagram.com/lucy_vaisova/" target="_blank" rel="noopener noreferrer">Napsat na Instagram <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+    </section>
     <div class="gallery" aria-label="Ukázky fantasy a cosplay fotografií">
       <img src="/images/01.jpg" alt="Fantasy portrét z portfolia Lucy Vaisové">
       <img src="/images/33.jpg" alt="Cosplay fotografie z portfolia Lucy Vaisové" loading="lazy">
@@ -46,9 +70,52 @@
       <section>
         <h2>Cena focení</h2>
         <p>Základní focení stojí 2 500 Kč a zahrnuje pět upravených fotografií ve filmovém stylu. Pokud máš v plánu výměnu pozadí nebo složitější efekty, domluvíme rozsah a cenu předem.</p>
-        <a class="cta" href="/#kontakt">Poptat termín ↗</a>
+        <a class="cta" href="#kontakt">Poptat termín ↗</a>
       </section>
     </div>
   </main>
+  <script>
+const contactForm=document.getElementById('contactForm');
+if(contactForm){
+  const contactStatus=document.getElementById('contactStatus');
+  const submitButton=contactForm.querySelector('button[type="submit"]');
+  const submitLabel=submitButton.innerHTML;
+  contactForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const fields=Object.fromEntries(new FormData(contactForm).entries());
+    if(fields._honey) return;
+    submitButton.disabled=true;
+    submitButton.textContent='Odesílám…';
+    contactForm.setAttribute('aria-busy','true');
+    contactStatus.dataset.state='sending';
+    contactStatus.textContent='Zprávu odesílám…';
+    try{
+      const response=await fetch('https://formsubmit.co/ajax/lucie.vaisova@email.cz',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          name:(fields.name||'').trim(),
+          email:fields.email,
+          _replyto:fields.email,
+          _subject:'Poptávka fantasy a cosplay focení',
+          message:fields.message
+        })
+      });
+      const result=await response.json();
+      if(!response.ok||result.success===false) throw new Error('Form submission failed');
+      contactStatus.dataset.state='success';
+      contactStatus.textContent='Zpráva byla odeslána. Děkuji, brzy se ozvu.';
+      contactForm.reset();
+    }catch(error){
+      contactStatus.dataset.state='error';
+      contactStatus.innerHTML='Zprávu se nepodařilo odeslat. Napiš mi prosím přímo na <a href="mailto:lucie.vaisova@email.cz">lucie.vaisova@email.cz</a>.';
+    }finally{
+      submitButton.disabled=false;
+      submitButton.innerHTML=submitLabel;
+      contactForm.removeAttribute('aria-busy');
+    }
+  });
+}
+  </script>
 </body>
 </html>
