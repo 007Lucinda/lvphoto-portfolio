@@ -6,18 +6,22 @@
   <title>Fantasy a cosplay focení | Lucy Vaisová Photography</title>
   <meta name="description" content="Filmově laděné fantasy a cosplay focení s Lucy Vaisovou. Prohlédni si ukázky, zjisti, jak focení probíhá, a napiš mi o termín.">
   <link rel="canonical" href="https://lvphoto.eu/fantasy-foceni/">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=DM+Sans:wght@400;500&amp;display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #101010; color: #eeeae3; font: 1rem/1.65 "DM Sans", sans-serif; }
+    body { margin: 0; background: #101010; color: #eeeae3; font: 300 15px/1.9 "DM Sans", sans-serif; }
     header, main { width: min(1120px, 89%); margin-inline: auto; }
     header { padding-block: 1.5rem; border-bottom: 1px solid #353330; }
     a { color: #e3c9ab; text-underline-offset: .25em; }
-    h1, h2 { font: 500 2.7rem/1.05 "Cormorant Garamond", Georgia, serif; margin: 0 0 .65rem; }
-    h1 { font-size: clamp(3rem, 8vw, 6.5rem); }
-    p { max-width: 62ch; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; margin: 0 0 .65rem; }
+    h1 { font-size: clamp(42px, 7vw, 84px); line-height: .98; letter-spacing: -.035em; }
+    h2 { font-size: clamp(32px, 5vw, 60px); line-height: 1.05; letter-spacing: -.025em; }
+    h3 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; margin-top: 1.25rem; }
+    p { max-width: 540px; color: #aaa49b; }
     .intro, .details { padding-block: clamp(2rem, 6vw, 4rem); }
-    .cta { display: inline-block; border: 1px solid #c1b09b; border-radius: 100px; padding: .65rem 1.25rem; text-decoration: none; }
+    .cta { display: inline-block; border: 1px solid #c1b09b; border-radius: 100px; padding: .65rem 1.25rem; text-decoration: none; font: 400 12px/1.5 "DM Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
     .cta:hover, .cta:focus-visible { background: #e3c9ab; color: #101010; }
     .gallery { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
     .gallery img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -28,10 +32,12 @@
     .booking-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem 3rem; }
     .booking-grid aside { padding-top: .5rem; }
     .contact-form { display: grid; gap: .5rem; }
-    .contact-form label span, .form-note { color: #bcb3a8; font-size: .85rem; }
+    .contact-form label { color: #b5afa6; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+    .contact-form label span, .form-note { color: #aaa49b; font-size: 12px; }
+    .contact-form label span { letter-spacing: normal; text-transform: none; }
     .contact-form input, .contact-form textarea { width: 100%; padding: .65rem .8rem; border: 1px solid #6a6157; border-radius: .25rem; background: #191817; color: inherit; font: inherit; }
     .contact-form textarea { resize: vertical; }
-    .contact-form button { justify-self: start; background: transparent; color: #e3c9ab; font: inherit; cursor: pointer; margin-top: .3rem; }
+    .contact-form button { justify-self: start; background: transparent; color: #e3c9ab; cursor: pointer; margin-top: .3rem; }
     .contact-form button:hover, .contact-form button:focus-visible { background: #e3c9ab; color: #101010; }
     .contact-form button:disabled { opacity: .7; cursor: wait; }
     .contact-honeypot { position: absolute; left: -10000px; }
